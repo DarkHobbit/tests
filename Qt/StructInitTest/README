@@ -1,0 +1,2 @@
+g++ 4.7.2 (orel 1.9) is ok with QString, no warning
+g++ 11.1.0 (manjaro)  is ok with QString, warning with Qt4 (no Qt5)
