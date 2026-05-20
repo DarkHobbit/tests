@@ -1,4 +1,6 @@
+#include <QSortFilterProxyModel>
 #include <QStandardItemModel>
+
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
@@ -7,7 +9,7 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    QStandardItemModel* m = new QStandardItemModel();
+    QStandardItemModel* m = new QStandardItemModel(this);
     QStandardItem *parentItem = m->invisibleRootItem();
     QStandardItem* i0 = new QStandardItem("It0");
     i0->setEditable(false);
@@ -18,7 +20,10 @@ MainWindow::MainWindow(QWidget *parent)
     i1->setEditable(false);
     parentItem->appendRow(i0);
     parentItem->appendRow(i1);
-    ui->treeView->setModel(m);
+
+    QSortFilterProxyModel* proxy = new QSortFilterProxyModel(this);
+    proxy->setSourceModel(m);
+    ui->treeView->setModel(proxy);
     connect(ui->treeView->selectionModel(), SIGNAL(selectionChanged(QItemSelection,QItemSelection)), this, SLOT(selecChanged()));
 }
 
@@ -29,5 +34,6 @@ MainWindow::~MainWindow()
 
 void MainWindow::selecChanged()
 {
-    ui->listWidget->addItem("Selection changed");
+    ui->listWidget->addItem(QString("Selection changed, %1 items selected")
+        .arg(ui->treeView->selectionModel()->selectedRows().count()));
 }
